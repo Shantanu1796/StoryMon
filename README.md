@@ -22,6 +22,7 @@ npm run dev
 StoryMon/
 ├── frontend/  # React and Vite web application
 ├── backend/   # Backend services (planned)
-└── infra/     # Infrastructure configuration (planned)
+├── infra/     # Infrastructure configuration (planned)
+└── resources/ # Shared project resources and assets
 ```
 
