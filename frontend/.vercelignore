@@ -1,0 +1,15 @@
+dist/
+prompt.txt
+AGENTS.md
+.insforge/
+.agent/
+.agents/
+.augment/
+.claude/
+.cline/
+.kilocode/
+.qoder/
+.qwen/
+.roo/
+.trae/
+.windsurf/
