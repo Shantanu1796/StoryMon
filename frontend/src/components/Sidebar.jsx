@@ -1,16 +1,15 @@
-import { BookOpen, Home, LayoutGrid, Plus, Sparkles, Users, WalletCards } from 'lucide-react'
+import { BookOpen, Home, Images, LogOut, Plus, Users } from 'lucide-react'
 import { Logo } from './Logo'
 
 const items = [
   ['home', Home, 'Home'],
   ['create', Plus, 'Create a story'],
   ['library', BookOpen, 'My stories'],
+  ['photos', Images, 'Photo Vault'],
   ['family', Users, 'Family circle'],
-  ['features', LayoutGrid, 'Feature universe'],
-  ['plans', WalletCards, 'Plans'],
 ]
 
-export function Sidebar({ page, setPage, user }) {
+export function Sidebar({ page, setPage, user, onLogout }) {
   return (
     <aside className="sidebar">
       <Logo />
@@ -21,16 +20,10 @@ export function Sidebar({ page, setPage, user }) {
           </button>
         ))}
       </nav>
-      <div className="sidebar-agent">
-        <Sparkles size={20} />
-        <strong>2 story sparks</strong>
-        <span>Left this month</span>
-        <button onClick={() => setPage('plans')}>Get more sparks</button>
-      </div>
       <div className="profile-chip">
         <span style={{ background: user.color }}>{user.initials}</span>
         <div><strong>{user.name}</strong><small>{user.role}</small></div>
-        <button aria-label="Account menu">•••</button>
+        <button onClick={onLogout} aria-label="Log out" title="Log out"><LogOut size={17} /></button>
       </div>
     </aside>
   )

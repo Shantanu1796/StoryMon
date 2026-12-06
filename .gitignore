@@ -15,5 +15,19 @@
 .windsurf
 .vercel
 .env*
+!.env.example
+!**/.env.example
 node_modules/
 dist/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+creds.txt
+SCREENSHOTS
+.data/
+
+# Build artifacts
+*.egg-info/
+.playwright-mcp/

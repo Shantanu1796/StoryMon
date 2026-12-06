@@ -1,0 +1,18 @@
+[Unit]
+Description=StoryMon FastAPI backend
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+User=storymon
+Group=storymon
+WorkingDirectory=/opt/storymon/backend
+EnvironmentFile=/opt/storymon/backend/.env
+ExecStart=/opt/storymon/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

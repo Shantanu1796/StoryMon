@@ -1,0 +1,24 @@
+name: storymon
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: storymon-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-storymon}
+      POSTGRES_USER: ${POSTGRES_USER:-storymon}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-storymon_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - storymon_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-storymon} -d ${POSTGRES_DB:-storymon}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  storymon_postgres_data:
+

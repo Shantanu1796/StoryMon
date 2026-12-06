@@ -2,7 +2,7 @@ import { ArrowRight, Camera, Plus, Sparkles } from 'lucide-react'
 import { AgentOrb } from '../components/AgentOrb'
 import { StoryCard } from '../components/StoryCard'
 
-export function Home({ user, stories, setPage, onShare }) {
+export function Home({ user, stories, loading, setPage, onShare }) {
   return (
     <div className="page home-page">
       <section className="welcome-row">
@@ -28,7 +28,7 @@ export function Home({ user, stories, setPage, onShare }) {
         </div>
       </section>
       <section className="section-head"><div><span className="eyebrow">YOUR BOOKSHELF</span><h2>Stories you’ve made together</h2></div><button onClick={() => setPage('library')}>See all stories <ArrowRight size={17} /></button></section>
-      <div className="story-grid">{stories.map((story) => <StoryCard key={story.id} story={story} onShare={onShare} />)}</div>
+      {loading ? <div className="content-state compact">Loading your stories…</div> : stories.length ? <div className="story-grid">{stories.map((story) => <StoryCard key={story.id} story={story} onShare={onShare} />)}</div> : <div className="content-state compact"><strong>No stories yet—your first one starts with a photo.</strong><button onClick={() => setPage('create')}>Begin a story</button></div>}
       <section className="memory-prompt"><Camera size={28} /><div><strong>A memory worth keeping?</strong><span>Pick 3–8 photos from a recent day and let Story Sprout find the adventure inside.</span></div><button onClick={() => setPage('create')}>Make it a story</button></section>
     </div>
   )
